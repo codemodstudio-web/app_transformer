@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>APK Morph - Code Editor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;450;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-edge {
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b1326;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #849495;
+        }
+        .syntax-keyword { color: #00f5ff; }
+        .syntax-string { color: #2ae500; }
+        .syntax-comment { color: #849495; font-style: italic; }
+        .syntax-function { color: #d1bcff; }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#003739",
+                    "primary": "#e9feff",
+                    "surface-dim": "#0b1326",
+                    "background": "#0b1326",
+                    "on-tertiary-fixed-variant": "#5700c9",
+                    "on-error": "#690005",
+                    "tertiary-fixed-dim": "#d1bcff",
+                    "on-error-container": "#ffdad6",
+                    "inverse-primary": "#00696e",
+                    "secondary": "#d7ffc5",
+                    "primary-container": "#00f5ff",
+                    "surface-container-low": "#131b2e",
+                    "inverse-surface": "#dae2fd",
+                    "surface-bright": "#31394d",
+                    "surface-container": "#171f33",
+                    "on-secondary-fixed-variant": "#095300",
+                    "secondary-fixed-dim": "#2ae500",
+                    "on-secondary": "#053900",
+                    "on-primary-container": "#006c71",
+                    "surface-variant": "#2d3449",
+                    "tertiary-container": "#e5d7ff",
+                    "secondary-fixed": "#79ff5b",
+                    "on-tertiary": "#3c0090",
+                    "primary-fixed-dim": "#00dce5",
+                    "error": "#ffb4ab",
+                    "surface-tint": "#00dce5",
+                    "outline": "#849495",
+                    "outline-variant": "#3a494a",
+                    "surface": "#0b1326",
+                    "on-secondary-container": "#0f6d00",
+                    "inverse-on-surface": "#283044",
+                    "error-container": "#93000a",
+                    "on-primary-fixed": "#002021",
+                    "on-primary-fixed-variant": "#004f53",
+                    "secondary-container": "#2ff801",
+                    "tertiary": "#fef8ff",
+                    "primary-fixed": "#63f7ff",
+                    "tertiary-fixed": "#e9ddff",
+                    "on-tertiary-fixed": "#23005b",
+                    "surface-container-highest": "#2d3449",
+                    "surface-container-lowest": "#060e20",
+                    "surface-container-high": "#222a3d",
+                    "on-tertiary-container": "#751fff",
+                    "on-background": "#dae2fd",
+                    "on-surface-variant": "#b9caca",
+                    "on-secondary-fixed": "#022100",
+                    "on-surface": "#dae2fd"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "container-max": "1440px",
+                    "margin-mobile": "16px",
+                    "gutter": "16px",
+                    "margin-desktop": "32px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "code-sm": ["JetBrains Mono"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "label-caps": ["JetBrains Mono"],
+                    "code-md": ["JetBrains Mono"],
+                    "body-sm": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "code-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "code-md": ["14px", {"lineHeight": "22px", "fontWeight": "450"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-sm overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="flex flex-col h-screen fixed left-0 top-0 py-6 bg-surface-container-low border-r border-outline-variant w-64 z-50">
+<div class="px-6 mb-8">
+<h1 class="font-headline-md text-headline-md font-bold text-primary-container">APK Morph</h1>
+<p class="text-on-surface-variant font-body-sm">Pro Researcher Edition</p>
+</div>
+<nav class="flex-1">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 bg-surface-variant text-primary-container border-l-4 border-primary-container px-4 py-3 active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="code_blocks" style="font-variation-settings: 'FILL' 1;">code_blocks</span>
+<span class="font-bold">Code Editor</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span>History</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span>Billing</span>
+</a>
+</li>
+</ul>
+</nav>
+<div class="mt-auto px-4 space-y-1">
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-2 hover:bg-surface-container-high transition-all font-body-sm" href="#">
+<span class="material-symbols-outlined" data-icon="help_center">help_center</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-2 hover:bg-surface-container-high transition-all font-body-sm" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span>Documentation</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 flex flex-col h-screen">
+<!-- Top App Bar -->
+<header class="flex justify-between items-center px-8 h-16 w-full bg-surface-container border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 px-3 py-1 bg-surface-variant rounded-lg border border-outline-variant">
+<span class="material-symbols-outlined text-primary-container" data-icon="android">android</span>
+<span class="font-bold text-primary-container">com.example.weatherpro_v4.2.apk</span>
+</div>
+<div class="h-4 w-px bg-outline-variant mx-2"></div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_rgba(42,229,0,0.5)]"></span>
+<span class="text-on-surface-variant text-body-sm">Decompiled successfully</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-4 py-2 bg-primary-container text-on-primary font-bold rounded-lg hover:brightness-110 active:opacity-80 transition-all">
+<span class="material-symbols-outlined" data-icon="build">build</span>
+<span>Build & Export</span>
+</button>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:bg-surface-variant p-2 rounded transition-colors" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:bg-surface-variant p-2 rounded transition-colors" data-icon="settings">settings</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional security researcher profile photo, high contrast lighting, dark navy background, wearing modern tech apparel, stylized digital grain effect, consistent with a high-end IDE developer theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiDJpR6BcQEMLnT-5geo-LAlc8na_IS5H6Ge5N0ouaEUybhDe9KA1tr9K2uKPD2pLHtuc87YZmIcRX46Wn8NFL5xNxjS-8Mu9--HRvZdGQcrneLJ80Ts5CfEznArN22l72jzuLFbqKFTMEvojMwwf80b4Xe0mVzE1ryxph9y9TwOLnEW4gVFANtVpP4wymvQ1mAq8aDs7osVVIWE3zfsKN1s6IlEOAsk2DZE2N8mnwTncbS0N6d5Z0ten4rMr9qm8IfaPW7Unt0pl8"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Editor Interface -->
+<div class="flex flex-1 overflow-hidden">
+<!-- Left Pane: File Explorer -->
+<aside class="w-64 border-r border-outline-variant bg-surface-container-lowest flex flex-col overflow-y-auto">
+<div class="p-4 border-b border-outline-variant bg-surface-container-low flex justify-between items-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant">EXPLORER</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm cursor-pointer" data-icon="create_new_folder">create_new_folder</span>
+</div>
+<div class="p-2 space-y-0.5">
+<!-- Folder Item -->
+<div class="group flex items-center gap-2 px-2 py-1.5 hover:bg-surface-variant rounded cursor-pointer">
+<span class="material-symbols-outlined text-amber-500 text-sm" data-icon="folder_open">folder_open</span>
+<span class="text-on-surface">assets</span>
+</div>
+<div class="group flex items-center gap-2 px-2 py-1.5 hover:bg-surface-variant rounded cursor-pointer">
+<span class="material-symbols-outlined text-amber-500 text-sm" data-icon="folder">folder</span>
+<span class="text-on-surface">lib</span>
+</div>
+<div class="group flex items-center gap-2 px-2 py-1.5 bg-surface-variant/50 rounded cursor-pointer">
+<span class="material-symbols-outlined text-amber-500 text-sm" data-icon="folder_open">folder_open</span>
+<span class="text-on-surface">smali</span>
+</div>
+<!-- Nested Items -->
+<div class="ml-4 pl-2 border-l border-outline-variant space-y-0.5">
+<div class="flex items-center gap-2 px-2 py-1 hover:bg-surface-variant rounded cursor-pointer">
+<span class="material-symbols-outlined text-amber-500 text-sm" data-icon="folder">folder</span>
+<span class="text-on-surface">com</span>
+</div>
+<div class="ml-4 pl-2 border-l border-outline-variant space-y-0.5">
+<div class="flex items-center gap-2 px-2 py-1 hover:bg-surface-variant rounded cursor-pointer">
+<span class="material-symbols-outlined text-amber-500 text-sm" data-icon="folder_open">folder_open</span>
+<span class="text-on-surface">example</span>
+</div>
+<div class="ml-4 pl-2 border-l border-outline-variant space-y-0.5">
+<div class="flex items-center gap-2 px-2 py-1 bg-primary-container/10 border-l-2 border-primary-container rounded-r cursor-pointer">
+<span class="material-symbols-outlined text-primary-container text-sm" data-icon="code">code</span>
+<span class="text-primary-container font-medium">MainActivity.smali</span>
+</div>
+<div class="flex items-center gap-2 px-2 py-1 hover:bg-surface-variant rounded cursor-pointer">
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="code">code</span>
+<span class="text-on-surface">WeatherService.smali</span>
+</div>
+</div>
+</div>
+</div>
+<div class="group flex items-center gap-2 px-2 py-1.5 hover:bg-surface-variant rounded cursor-pointer">
+<span class="material-symbols-outlined text-amber-500 text-sm" data-icon="folder">folder</span>
+<span class="text-on-surface">res</span>
+</div>
+<div class="group flex items-center gap-2 px-2 py-1.5 hover:bg-surface-variant rounded cursor-pointer">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="description">description</span>
+<span class="text-on-surface">AndroidManifest.xml</span>
+</div>
+</div>
+</aside>
+<!-- Middle Pane: Code Editor -->
+<section class="flex-1 bg-surface-container-lowest flex flex-col relative">
+<div class="flex bg-surface-container h-10 items-center border-b border-outline-variant px-4">
+<div class="flex items-center gap-2 bg-surface-container-lowest h-full px-4 border-r border-outline-variant border-t-2 border-t-primary-container">
+<span class="material-symbols-outlined text-xs text-primary-container" data-icon="code">code</span>
+<span class="text-code-sm font-code-sm text-on-surface">MainActivity.smali</span>
+<span class="material-symbols-outlined text-xs text-on-surface-variant hover:text-on-surface cursor-pointer" data-icon="close">close</span>
+</div>
+<div class="flex items-center gap-2 h-full px-4 border-r border-outline-variant opacity-60 hover:opacity-100 transition-opacity cursor-pointer">
+<span class="material-symbols-outlined text-xs text-on-surface-variant" data-icon="terminal">terminal</span>
+<span class="text-code-sm font-code-sm text-on-surface-variant">Build Log</span>
+</div>
+</div>
+<div class="flex-1 font-code-md text-code-md p-4 overflow-auto bg-[#0f172a] flex">
+<!-- Line Numbers -->
+<div class="pr-4 border-r border-outline-variant/30 text-on-surface-variant/40 text-right select-none">
+                        1<br/>2<br/>3<br/>4<br/>5<br/>6<br/>7<br/>8<br/>9<br/>10<br/>11<br/>12<br/>13<br/>14<br/>15<br/>16<br/>17<br/>18<br/>19<br/>20
+                    </div>
+<!-- Code Content -->
+<div class="pl-4 whitespace-pre text-on-background">
+<span class="syntax-keyword">.class</span> <span class="syntax-keyword">public</span> Lcom/example/weatherpro/MainActivity;
+<span class="syntax-keyword">.super</span> Landroidx/appcompat/app/AppCompatActivity;
+<span class="syntax-keyword">.source</span> <span class="syntax-string">"MainActivity.java"</span>
+<span class="syntax-comment"># static fields</span>
+<span class="syntax-keyword">.field private static final</span> TAG:Ljava/lang/String; = <span class="syntax-string">"MainActivity"</span>
+<span class="syntax-comment"># direct methods</span>
+<span class="syntax-keyword">.method public constructor</span> <span class="syntax-function"><init></span>()V
+    <span class="syntax-keyword">.registers</span> 1
+    <span class="syntax-keyword">invoke-direct</span> {p0}, Landroidx/appcompat/app/AppCompatActivity;-><init>()V
+    <span class="syntax-keyword">return-void</span>
+<span class="syntax-keyword">.end method</span>
+<span class="syntax-comment"># virtual methods</span>
+<span class="syntax-keyword">.method protected</span> <span class="syntax-function">onCreate</span>(Landroid/os/Bundle;)V
+    <span class="syntax-keyword">.registers</span> 3
+    <span class="syntax-keyword">invoke-super</span> {p0, p1}, Landroidx/appcompat/app/AppCompatActivity;->onCreate(Landroid/os/Bundle;)V
+    <span class="syntax-keyword">const</span> v0, 0x7f0b001c <span class="syntax-comment"># layout:activity_main</span>
+<span class="syntax-keyword">invoke-virtual</span> {p0, v0}, Lcom/example/weatherpro/MainActivity;->setContentView(I)V
+    
+    <span class="syntax-comment">// AD REVENUE LOGIC TO BE PATCHED</span>
+<span class="syntax-keyword">invoke-direct</span> {p0}, Lcom/example/weatherpro/MainActivity;-><span class="syntax-function">initializeAdBanner</span>()V
+    
+    <span class="syntax-keyword">return-void</span>
+<span class="syntax-keyword">.end method</span></div>
+</div>
+</section>
+<!-- Right Pane: AI Tweak Assistant -->
+<section class="w-80 border-l border-outline-variant bg-surface-container flex flex-col">
+<div class="p-4 border-b border-outline-variant bg-surface-container-high flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" data-icon="bolt" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-bold text-on-surface">AI Tweak Assistant</span>
+</div>
+<!-- Chat Feed -->
+<div class="flex-1 p-4 overflow-y-auto space-y-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 mb-1">
+<div class="w-6 h-6 rounded bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-on-primary" data-icon="smart_toy">smart_toy</span>
+</div>
+<span class="text-xs font-bold text-primary-container">AI ASSISTANT</span>
+</div>
+<div class="bg-surface-variant p-3 rounded-lg border border-outline-variant glass-edge">
+<p class="text-body-sm">I've analyzed <span class="text-primary-container font-code-sm">MainActivity.smali</span>. I found several ad-related calls and a hardcoded dark mode restriction. How can I help you tweak this app today?</p>
+</div>
+</div>
+<div class="flex flex-col gap-1 items-end">
+<div class="bg-primary-container/10 p-3 rounded-lg border border-primary-container/30">
+<p class="text-body-sm text-primary-container">Remove ads from this app</p>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 mb-1">
+<div class="w-6 h-6 rounded bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-on-primary" data-icon="smart_toy">smart_toy</span>
+</div>
+<span class="text-xs font-bold text-primary-container">AI ASSISTANT</span>
+</div>
+<div class="bg-surface-variant p-3 rounded-lg border border-outline-variant glass-edge space-y-3">
+<p class="text-body-sm">I identified the method <code class="bg-surface-dim px-1 rounded text-primary-container">initializeAdBanner()</code>. I can replace it with a NOP (No-Operation) to disable ads.</p>
+<div class="bg-surface-dim p-2 rounded border border-outline-variant font-code-sm text-xs">
+<span class="text-on-surface-variant"># Change this:</span><br/>
+<span class="syntax-keyword">invoke-direct</span> {p0}, ...<br/>
+<span class="text-on-surface-variant"># To this:</span><br/>
+<span class="syntax-keyword">nop</span>
+</div>
+<button class="w-full py-2 bg-secondary text-on-secondary font-bold rounded flex items-center justify-center gap-2 hover:brightness-110 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="auto_fix_high">auto_fix_high</span>
+<span>Apply Patch</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Chat Input -->
+<div class="p-4 bg-surface-container-high border-t border-outline-variant">
+<div class="relative">
+<input class="w-full bg-surface-dim border border-outline-variant focus:border-primary-container focus:ring-1 focus:ring-primary-container rounded-lg py-3 pl-4 pr-12 text-body-sm text-on-surface placeholder:text-on-surface-variant/50 transition-all" placeholder="Type instructions..." type="text"/>
+<button class="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-primary-container hover:bg-surface-variant rounded-md transition-colors">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+</button>
+</div>
+<div class="mt-3 flex flex-wrap gap-2">
+<button class="px-2 py-1 bg-surface-variant border border-outline-variant rounded text-[10px] font-label-caps text-on-surface-variant hover:border-primary-container hover:text-primary-container transition-colors">ENABLE DARK MODE</button>
+<button class="px-2 py-1 bg-surface-variant border border-outline-variant rounded text-[10px] font-label-caps text-on-surface-variant hover:border-primary-container hover:text-primary-container transition-colors">BYPASS LICENSE</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Micro-interaction script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Simple click feedback for list items
+            const fileItems = document.querySelectorAll('.cursor-pointer');
+            fileItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    this.classList.add('opacity-50');
+                    setTimeout(() => this.classList.remove('opacity-50'), 150);
+                });
+            });
+
+            // Focus search bar on '/' key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+                    e.preventDefault();
+                    document.querySelector('input').focus();
+                }
+            });
+        });
+    </script>
+</body></html>

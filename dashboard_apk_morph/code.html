@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>APK Morph - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;450;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#003739",
+                        "primary": "#e9feff",
+                        "surface-dim": "#0b1326",
+                        "background": "#0b1326",
+                        "on-tertiary-fixed-variant": "#5700c9",
+                        "on-error": "#690005",
+                        "tertiary-fixed-dim": "#d1bcff",
+                        "on-error-container": "#ffdad6",
+                        "inverse-primary": "#00696e",
+                        "secondary": "#d7ffc5",
+                        "primary-container": "#00f5ff",
+                        "surface-container-low": "#131b2e",
+                        "inverse-surface": "#dae2fd",
+                        "surface-bright": "#31394d",
+                        "surface-container": "#171f33",
+                        "on-secondary-fixed-variant": "#095300",
+                        "secondary-fixed-dim": "#2ae500",
+                        "on-secondary": "#053900",
+                        "on-primary-container": "#006c71",
+                        "surface-variant": "#2d3449",
+                        "tertiary-container": "#e5d7ff",
+                        "secondary-fixed": "#79ff5b",
+                        "on-tertiary": "#3c0090",
+                        "primary-fixed-dim": "#00dce5",
+                        "error": "#ffb4ab",
+                        "surface-tint": "#00dce5",
+                        "outline": "#849495",
+                        "outline-variant": "#3a494a",
+                        "surface": "#0b1326",
+                        "on-secondary-container": "#0f6d00",
+                        "inverse-on-surface": "#283044",
+                        "error-container": "#93000a",
+                        "on-primary-fixed": "#002021",
+                        "on-primary-fixed-variant": "#004f53",
+                        "secondary-container": "#2ff801",
+                        "tertiary": "#fef8ff",
+                        "primary-fixed": "#63f7ff",
+                        "tertiary-fixed": "#e9ddff",
+                        "on-tertiary-fixed": "#23005b",
+                        "surface-container-highest": "#2d3449",
+                        "surface-container-lowest": "#060e20",
+                        "surface-container-high": "#222a3d",
+                        "on-tertiary-container": "#751fff",
+                        "on-background": "#dae2fd",
+                        "on-surface-variant": "#b9caca",
+                        "on-secondary-fixed": "#022100",
+                        "on-surface": "#dae2fd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "margin-mobile": "16px",
+                        "gutter": "16px",
+                        "margin-desktop": "32px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "code-sm": ["JetBrains Mono"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "label-caps": ["JetBrains Mono"],
+                        "code-md": ["JetBrains Mono"],
+                        "body-sm": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "code-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "code-md": ["14px", {"lineHeight": "22px", "fontWeight": "450"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0b1326;
+            color: #dae2fd;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass-edge {
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0b1326;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 2px;
+        }
+        .pro-badge {
+            background: linear-gradient(135deg, #00f5ff 0%, #2ff801 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="font-body-sm text-body-sm overflow-hidden">
+<!-- SideNavBar (Authority: JSON & Contextual mapping) -->
+<aside class="flex flex-col h-screen fixed left-0 top-0 py-6 bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant w-64 z-50">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-8 h-8 bg-primary-container rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">terminal</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary-container leading-tight">APK Morph</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant opacity-70">Pro Researcher Edition</p>
+</div>
+</div>
+<div class="px-4 mb-6">
+<button class="w-full bg-primary-container text-on-primary font-bold py-2 px-4 rounded-lg flex items-center justify-center gap-2 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Project
+            </button>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Active: Dashboard -->
+<a class="flex items-center gap-3 bg-surface-variant text-primary-container border-l-4 border-primary-container px-4 py-3 transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all active:scale-95 duration-150 cursor-pointer" href="#">
+<span class="material-symbols-outlined">code_blocks</span>
+<span class="font-body-sm">Code Editor</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all active:scale-95 duration-150 cursor-pointer" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-body-sm">History</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all active:scale-95 duration-150 cursor-pointer" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-body-sm">Billing</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-outline-variant/30">
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined">help_center</span>
+<span class="font-body-sm">Support</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-body-sm">Documentation</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 flex flex-col h-screen">
+<!-- TopAppBar (Authority: JSON) -->
+<header class="flex justify-between items-center px-margin-desktop h-16 w-full bg-surface-container dark:bg-surface-container border-b border-outline-variant z-40">
+<div class="flex items-center flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full bg-surface-dim border border-outline-variant rounded-lg py-2 pl-10 pr-4 text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" placeholder="Search apps, projects, or build artifacts..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6 ml-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant hover:bg-surface-variant p-2 rounded cursor-pointer transition-colors">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:bg-surface-variant p-2 rounded cursor-pointer transition-colors">settings</span>
+</div>
+<div class="h-8 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<div class="flex items-center justify-end gap-1">
+<span class="font-bold text-on-surface">Alex Chen</span>
+<span class="text-[10px] font-bold tracking-widest bg-primary-container/10 text-primary-container px-1.5 py-0.5 rounded uppercase border border-primary-container/20">PRO</span>
+</div>
+<p class="text-[11px] text-on-surface-variant">Researcher Tier</p>
+</div>
+<div class="w-10 h-10 rounded bg-surface-variant border border-outline-variant overflow-hidden relative group cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a software developer in a high-tech dark environment with subtle cyan rim lighting, conveying expertise and precision, matching the dark minimalist UI theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsFR9AZ--d59VBdh0Qiwiu92zB891NrSHfnJ_nRrv56Uix3HmxuRTpda0QGG4pugMljSH7hwQbEsJ1MUQhgWPRGEZT6CyhkoJBXLGNOrPtk_3b8HZ4J7Yj2At7h2CeK4ZtzQxY-65T-2-qlbZ9b0e48bPbVZ1RasWJ_wBY7cgd86EsBg8-bd1_Jn8XTdGw6F2tcQzhBbcpnjERz-Z6eT6lkcwl8uQjp5kswqpcGO8cjkq4NfEtubqsd5EbP8Ab0wPLvSufVK5zhBGC"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="flex-1 overflow-y-auto custom-scrollbar p-margin-desktop space-y-8">
+<!-- Quick Actions Section -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-md text-headline-md text-primary">Quick Actions</h2>
+<span class="font-label-caps text-label-caps text-on-surface-variant">CORE UTILITIES</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Action Card 1 -->
+<button class="flex flex-col items-start p-5 bg-surface-container-low border border-outline-variant rounded-xl glass-edge hover:bg-surface-variant transition-all group relative overflow-hidden active:scale-[0.98]">
+<div class="w-12 h-12 bg-primary-container/10 rounded-lg flex items-center justify-center mb-4 text-primary-container group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">phone_android</span>
+</div>
+<h3 class="font-bold text-lg text-on-surface mb-1">Extract App</h3>
+<p class="text-on-surface-variant text-sm text-left">Pull APK directly from connected ADB device</p>
+<div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-primary-container">arrow_forward_ios</span>
+</div>
+</button>
+<!-- Action Card 2 -->
+<button class="flex flex-col items-start p-5 bg-surface-container-low border border-outline-variant rounded-xl glass-edge hover:bg-surface-variant transition-all group relative overflow-hidden active:scale-[0.98]">
+<div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center mb-4 text-secondary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">upload_file</span>
+</div>
+<h3 class="font-bold text-lg text-on-surface mb-1">Upload APK</h3>
+<p class="text-on-surface-variant text-sm text-left">Analyze local file from your workstation</p>
+<div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-secondary">arrow_forward_ios</span>
+</div>
+</button>
+<!-- Action Card 3 (Visual Placeholder for context) -->
+<button class="flex flex-col items-start p-5 bg-surface-container-low border border-outline-variant rounded-xl glass-edge hover:bg-surface-variant transition-all group opacity-60 hover:opacity-100 active:scale-[0.98]">
+<div class="w-12 h-12 bg-on-surface-variant/10 rounded-lg flex items-center justify-center mb-4 text-on-surface-variant">
+<span class="material-symbols-outlined text-[28px]">terminal</span>
+</div>
+<h3 class="font-bold text-lg text-on-surface mb-1">Decompile Shell</h3>
+<p class="text-on-surface-variant text-sm text-left">Interactive JADX environment</p>
+</button>
+<!-- Action Card 4 (Visual Placeholder for context) -->
+<button class="flex flex-col items-start p-5 bg-surface-container-low border border-outline-variant rounded-xl glass-edge hover:bg-surface-variant transition-all group opacity-60 hover:opacity-100 active:scale-[0.98]">
+<div class="w-12 h-12 bg-on-surface-variant/10 rounded-lg flex items-center justify-center mb-4 text-on-surface-variant">
+<span class="material-symbols-outlined text-[28px]">security</span>
+</div>
+<h3 class="font-bold text-lg text-on-surface mb-1">Manifest Audit</h3>
+<p class="text-on-surface-variant text-sm text-left">Automated permission scanning</p>
+</button>
+</div>
+</section>
+<!-- Recent Projects Grid -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-3">
+<h2 class="font-headline-md text-headline-md text-primary">Recent Projects</h2>
+<span class="bg-surface-variant px-2 py-0.5 rounded text-[10px] font-bold text-on-surface-variant border border-outline-variant">12 ACTIVE</span>
+</div>
+<button class="text-primary-container text-sm font-bold flex items-center gap-1 hover:underline">
+                        View All Projects <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+<!-- Project Card 1 -->
+<div class="bg-surface-container border border-outline-variant rounded hover:border-primary-container transition-all cursor-pointer group">
+<div class="p-4 flex gap-4">
+<div class="w-12 h-12 bg-surface-dim rounded border border-outline-variant flex items-center justify-center overflow-hidden flex-shrink-0">
+<img class="w-10 h-10 object-contain" data-alt="A futuristic app icon for a social media platform, featuring abstract neon lines and a glowing core, presented as a 3D isometric model with reflective surfaces on a dark background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLigCugbFBRag6ip8GkPgAmQBazHDY3E4vLJffuN3maRL7naM3lFAJkXYlH1sd1sv91s7hfJiOXFpdRvxul4QrW65NRivkqKJXk0QxsZUIxDNuXDmmsoifl36nvRFUwkjaFjgtRQ0LN5hYTpV5E40BG2wisSRNx0OtY6hWUxjTgwT8sJcQpxM5X9tAb1d2NBazAO69Dk4ufEqxXTjhozh8Ci9kP2JcDv7LEijRb0tt0lPt88te0urOqVxER48PjwmbfM04W94e4Bw-"/>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-bold text-on-surface truncate">Messenger Pro v4.2</h4>
+<p class="text-[12px] text-on-surface-variant font-code-sm truncate">com.social.messenger.pro</p>
+</div>
+</div>
+<div class="px-4 py-2 bg-surface-container-highest/30 border-t border-outline-variant/50 flex justify-between items-center">
+<span class="text-[11px] font-code-sm text-on-surface-variant">MODIFIED: 2H AGO</span>
+<div class="flex items-center gap-1">
+<div class="w-1.5 h-1.5 rounded-full bg-secondary-container"></div>
+<span class="text-[11px] font-bold text-secondary-container">PATCHED</span>
+</div>
+</div>
+</div>
+<!-- Project Card 2 -->
+<div class="bg-surface-container border border-outline-variant rounded hover:border-primary-container transition-all cursor-pointer group">
+<div class="p-4 flex gap-4">
+<div class="w-12 h-12 bg-surface-dim rounded border border-outline-variant flex items-center justify-center overflow-hidden flex-shrink-0">
+<img class="w-10 h-10 object-contain" data-alt="A minimalist tech logo for a financial app featuring a stylized golden shield and digital coin icon, high-end 3D rendering with soft shadows and sharp metallic edges." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHVzxulgU-AKcVGfLszt2T-wjdKvEOZL-hHRRcbhVOOQ93vGIIsbhfvchGu0A2NO_WqdcRUI_bJE4GADSp77el_uXoKbk4gd7EW2iPQGJCfybpAlIjNGnw5JikHQoPTUz_jqJWceb4HwdcBD7uLOsRLKSr7SfE0FOXpAuwOQihPZXCnPZHRn3xVu2nMspOsG5WgyQ43BcZoIwVtYA3cM3oHPzEHVLaCMlEtyvJ9U7Mj9aULxFm2V8qkLplaAib3Jv720IeverHBqze"/>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-bold text-on-surface truncate">CryptoWallet X</h4>
+<p class="text-[12px] text-on-surface-variant font-code-sm truncate">network.vault.crypto</p>
+</div>
+</div>
+<div class="px-4 py-2 bg-surface-container-highest/30 border-t border-outline-variant/50 flex justify-between items-center">
+<span class="text-[11px] font-code-sm text-on-surface-variant">MODIFIED: 1D AGO</span>
+<div class="flex items-center gap-1">
+<div class="w-1.5 h-1.5 rounded-full bg-primary-container"></div>
+<span class="text-[11px] font-bold text-primary-container">ANALYZING</span>
+</div>
+</div>
+</div>
+<!-- Project Card 3 -->
+<div class="bg-surface-container border border-outline-variant rounded hover:border-primary-container transition-all cursor-pointer group">
+<div class="p-4 flex gap-4">
+<div class="w-12 h-12 bg-surface-dim rounded border border-outline-variant flex items-center justify-center overflow-hidden flex-shrink-0">
+<img class="w-10 h-10 object-contain" data-alt="An energetic sports brand app icon with a stylized lightning bolt and vibrant orange accents, professional vector style with subtle gradients and drop shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDz48hU3q49UYfXDpSfjbuuRagSIXEBAdQUv8noWDTScC1BxZdswPsfHbkvzxmlRN6OfSHmmmZhw61OR5x8etycsTWtxTT1jYI9CXhcIfTqWkYpTXxLzdm3KisJdJHaxOmDmV9i5xagY-EWIIfXr79-eU9JBKbYorqhx5SSqRok8DD6zrrRHnycRj_0i1Snvx-vHqCgUPLxSfJaiTQaWspC0AqDnImHr8KVln0IcnYFlib6M0-f5H4RWmJS6lv3OFhByW4r1LaNKmDi"/>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-bold text-on-surface truncate">FitTrack Elite</h4>
+<p class="text-[12px] text-on-surface-variant font-code-sm truncate">com.fit.track.elite</p>
+</div>
+</div>
+<div class="px-4 py-2 bg-surface-container-highest/30 border-t border-outline-variant/50 flex justify-between items-center">
+<span class="text-[11px] font-code-sm text-on-surface-variant">MODIFIED: 3D AGO</span>
+<div class="flex items-center gap-1">
+<div class="w-1.5 h-1.5 rounded-full bg-error"></div>
+<span class="text-[11px] font-bold text-error">CRASHED</span>
+</div>
+</div>
+</div>
+<!-- Project Card 4 -->
+<div class="bg-surface-container border border-outline-variant rounded hover:border-primary-container transition-all cursor-pointer group">
+<div class="p-4 flex gap-4">
+<div class="w-12 h-12 bg-surface-dim rounded border border-outline-variant flex items-center justify-center overflow-hidden flex-shrink-0">
+<img class="w-10 h-10 object-contain" data-alt="A professional productivity tool icon featuring a sleek blue calendar and clock combination, clean line art style with a modern, flat aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtRDibGZ6f9B5Hj-2nCOiC0g8jWlhMYEFLJB0T7RpfKuTyX0yeFECIN98qkuNA8nH0Ui8ixX6TPdXEQa9Gevol7SsZd8fKaWriIRI0-Sl9WQumGUpMy-w1E4OFjzQGX7Bs-NPqFSoSrDg7EyFSpsR8kn4bRoael6cvTHlNDt6kvojFQ7gtAS--zqceOXn6r5uK2jmLbmmHeD1PT1qbZp7Q4uC82MqMqChxl5fEk9yIopSCjvZ_ALvjThzH92lTCyjaR_xTJdmaGRfF"/>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-bold text-on-surface truncate">TaskFlow UI</h4>
+<p class="text-[12px] text-on-surface-variant font-code-sm truncate">io.workflow.taskflow</p>
+</div>
+</div>
+<div class="px-4 py-2 bg-surface-container-highest/30 border-t border-outline-variant/50 flex justify-between items-center">
+<span class="text-[11px] font-code-sm text-on-surface-variant">MODIFIED: 1W AGO</span>
+<div class="flex items-center gap-1">
+<div class="w-1.5 h-1.5 rounded-full bg-on-surface-variant"></div>
+<span class="text-[11px] font-bold text-on-surface-variant">QUEUED</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Stats / Activity Bar -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="lg:col-span-2 bg-surface-container border border-outline-variant rounded-xl p-6 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-full pointer-events-none opacity-20">
+<!-- Simulation of a graph or visual element -->
+<div class="w-full h-full bg-gradient-to-l from-primary-container/40 to-transparent"></div>
+</div>
+<div class="relative z-10">
+<h3 class="font-bold text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">query_stats</span>
+                            System Health &amp; Resources
+                        </h3>
+<div class="grid grid-cols-3 gap-8">
+<div>
+<p class="text-[10px] font-label-caps text-on-surface-variant mb-1">ADB CONNECTED</p>
+<p class="text-2xl font-bold text-secondary-fixed-dim">Pixel 7 Pro</p>
+<p class="text-[12px] text-on-surface-variant">API Level 34</p>
+</div>
+<div>
+<p class="text-[10px] font-label-caps text-on-surface-variant mb-1">CPU LOAD</p>
+<p class="text-2xl font-bold text-on-surface">12.4%</p>
+<div class="w-full h-1 bg-surface-variant mt-2 rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[12%]"></div>
+</div>
+</div>
+<div>
+<p class="text-[10px] font-label-caps text-on-surface-variant mb-1">REMAINING QUOTA</p>
+<p class="text-2xl font-bold text-on-surface">9.2 GB</p>
+<p class="text-[12px] text-on-surface-variant">of 100 GB Pro Tier</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-high border border-primary-container/30 rounded-xl p-6 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-2">
+<span class="bg-primary-container text-on-primary px-2 py-0.5 rounded text-[10px] font-bold">PRO ACCOUNT</span>
+<span class="material-symbols-outlined text-primary-container">verified</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Subscription Active</h3>
+<p class="text-on-surface-variant text-sm mt-1">Next billing date: Oct 12, 2023</p>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant/30 flex items-center justify-between">
+<span class="font-code-md text-primary-container">$20.00/mo</span>
+<button class="text-xs font-bold bg-surface-variant text-on-surface px-3 py-1 rounded hover:bg-surface-bright transition-colors">Manage Plan</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Micro-interaction Script -->
+<script>
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('mousedown', () => {
+                el.classList.add('scale-95');
+                setTimeout(() => el.classList.remove('scale-95'), 150);
+            });
+        });
+
+        // Simple search highlighting simulation
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('scale-[1.01]');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('scale-[1.01]');
+        });
+    </script>
+</body></html>

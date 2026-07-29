@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>APK Morph - Billing &amp; Subscription</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#003739",
+                    "primary": "#e9feff",
+                    "surface-dim": "#0b1326",
+                    "background": "#0b1326",
+                    "on-tertiary-fixed-variant": "#5700c9",
+                    "on-error": "#690005",
+                    "tertiary-fixed-dim": "#d1bcff",
+                    "on-error-container": "#ffdad6",
+                    "inverse-primary": "#00696e",
+                    "secondary": "#d7ffc5",
+                    "primary-container": "#00f5ff",
+                    "surface-container-low": "#131b2e",
+                    "inverse-surface": "#dae2fd",
+                    "surface-bright": "#31394d",
+                    "surface-container": "#171f33",
+                    "on-secondary-fixed-variant": "#095300",
+                    "secondary-fixed-dim": "#2ae500",
+                    "on-secondary": "#053900",
+                    "on-primary-container": "#006c71",
+                    "surface-variant": "#2d3449",
+                    "tertiary-container": "#e5d7ff",
+                    "secondary-fixed": "#79ff5b",
+                    "on-tertiary": "#3c0090",
+                    "primary-fixed-dim": "#00dce5",
+                    "error": "#ffb4ab",
+                    "surface-tint": "#00dce5",
+                    "outline": "#849495",
+                    "outline-variant": "#3a494a",
+                    "surface": "#0b1326",
+                    "on-secondary-container": "#0f6d00",
+                    "inverse-on-surface": "#283044",
+                    "error-container": "#93000a",
+                    "on-primary-fixed": "#002021",
+                    "on-primary-fixed-variant": "#004f53",
+                    "secondary-container": "#2ff801",
+                    "tertiary": "#fef8ff",
+                    "primary-fixed": "#63f7ff",
+                    "tertiary-fixed": "#e9ddff",
+                    "on-tertiary-fixed": "#23005b",
+                    "surface-container-highest": "#2d3449",
+                    "surface-container-lowest": "#060e20",
+                    "surface-container-high": "#222a3d",
+                    "on-tertiary-container": "#751fff",
+                    "on-background": "#dae2fd",
+                    "on-surface-variant": "#b9caca",
+                    "on-secondary-fixed": "#022100",
+                    "on-surface": "#dae2fd"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "container-max": "1440px",
+                    "margin-mobile": "16px",
+                    "gutter": "16px",
+                    "margin-desktop": "32px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "code-sm": ["JetBrains Mono"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "label-caps": ["JetBrains Mono"],
+                    "code-md": ["JetBrains Mono"],
+                    "body-sm": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "code-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "code-md": ["14px", {"lineHeight": "22px", "fontWeight": "450"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-edge {
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+        }
+        .hard-shadow {
+            box-shadow: 2px 2px 0px 0px #0b1326;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #0b1326;
+            color: #dae2fd;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #131b2e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f5ff;
+        }
+    </style>
+</head>
+<body class="font-body-sm text-body-sm overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="flex flex-col h-screen fixed left-0 top-0 py-6 bg-surface-container-low border-r border-outline-variant w-64 z-50">
+<div class="px-6 mb-10 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-2xl" data-icon="terminal">terminal</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary-container leading-none">APK Morph</h1>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-label-caps mt-1">Pro Researcher Edition</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 text-on-surface-variant px-6 py-3 hover:bg-surface-container-high transition-all active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-sm text-body-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-6 py-3 hover:bg-surface-container-high transition-all active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="code_blocks">code_blocks</span>
+<span class="font-body-sm text-body-sm">Code Editor</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-6 py-3 hover:bg-surface-container-high transition-all active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-body-sm text-body-sm">History</span>
+</a>
+<a class="flex items-center gap-3 bg-surface-variant text-primary-container border-l-4 border-primary-container px-6 py-3 active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-body-sm text-body-sm">Billing</span>
+</a>
+</nav>
+<div class="mt-auto px-6 space-y-1">
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-2 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="help_center">help_center</span>
+<span class="font-body-sm text-body-sm">Support</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-2 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="description">description</span>
+<span class="font-body-sm text-body-sm">Documentation</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 h-screen overflow-y-auto bg-surface-container-lowest">
+<!-- Top App Bar Replacement (Header Area) -->
+<header class="flex justify-between items-center px-margin-desktop h-20 w-full border-b border-outline-variant bg-surface-container">
+<div class="flex flex-col">
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface">Billing &amp; Subscription</h2>
+<p class="text-on-surface-variant text-sm">Manage your researcher access and usage credits.</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center hover:bg-surface-variant rounded-full transition-colors cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center hover:bg-surface-variant rounded-full transition-colors cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="settings">settings</span>
+</button>
+<div class="w-10 h-10 rounded-lg overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="Close up of a highly detailed, futuristic identity card with a user's portrait rendered in a sleek, digital holographic style. The color palette is dark navy and cyan, matching the technical hacker-aesthetic of a high-end security application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAw5DTpmUOiqwuCQNTO0lKU2Y5fHD6Um7sg7Ufb8dak8pi5E686obE8TLxl58z4IqShV6z8hFf37U6Q9yt9AGL2O0T-sEyOzyKcXYXqetNNuS8jQf307l-KP8t3dADMswhmolFOIey5-YJPaPJ1vjUH_s4IDmSShHRem7017OglTLydN1mIbd0MkOpUwu_04UkGzAOmmkj_fTMr0PKLxayPtSqH7iHJmS_ZiUAw4ej6eU46XWFKIBkP9mmYuznVDOfnF_qp1mUUXY1i"/>
+</div>
+</div>
+</header>
+<section class="p-margin-desktop max-w-6xl mx-auto space-y-gutter">
+<!-- Hero Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Current Plan Card -->
+<div class="col-span-12 lg:col-span-7 bg-surface-container p-8 rounded-lg border border-outline-variant glass-edge relative overflow-hidden">
+<div class="absolute top-0 right-0 p-6 opacity-10">
+<span class="material-symbols-outlined text-[120px]" data-icon="verified">verified</span>
+</div>
+<div class="relative z-10">
+<span class="inline-flex items-center px-3 py-1 rounded bg-secondary-container/10 border border-secondary-container text-secondary-fixed text-[10px] font-label-caps mb-4">ACTIVE PLAN</span>
+<h3 class="font-headline-lg text-headline-lg text-primary-container mb-2">Pro Researcher Edition</h3>
+<div class="flex items-baseline gap-2 mb-8">
+<span class="font-headline-md text-headline-md text-on-surface">$20</span>
+<span class="text-on-surface-variant">/month</span>
+</div>
+<div class="grid grid-cols-2 gap-6 pt-6 border-t border-outline-variant">
+<div>
+<p class="text-[11px] font-label-caps text-on-surface-variant mb-1">NEXT PAYMENT</p>
+<p class="font-code-md text-code-md text-on-surface">Oct 24, 2023</p>
+</div>
+<div>
+<p class="text-[11px] font-label-caps text-on-surface-variant mb-1">BILLING CYCLE</p>
+<p class="font-code-md text-code-md text-on-surface">Monthly Auto-renew</p>
+</div>
+</div>
+<div class="mt-10 flex flex-wrap gap-4">
+<button class="bg-primary-container text-on-primary font-bold px-6 py-2 rounded transition-transform active:scale-95 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="auto_fix_high">auto_fix_high</span>
+                                Manage Subscription
+                            </button>
+<button class="border border-primary-container text-primary-container font-bold px-6 py-2 rounded transition-transform active:scale-95 flex items-center gap-2 hover:bg-primary-container/5">
+<span class="material-symbols-outlined text-sm" data-icon="receipt_long">receipt_long</span>
+                                View Invoices
+                            </button>
+</div>
+</div>
+</div>
+<!-- Pro Features Quick View -->
+<div class="col-span-12 lg:col-span-5 bg-surface-container-high p-8 rounded-lg border border-outline-variant flex flex-col justify-between glass-edge">
+<div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-6">Pro Features</h4>
+<ul class="space-y-4">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary-fixed" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface">Unlimited AI Tweaks</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary-fixed" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface">Direct Device Extraction</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary-fixed" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface">Cloud APK Storage (50GB)</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary-fixed" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface">Priority Support Access</span>
+</li>
+</ul>
+</div>
+<div class="mt-8 p-4 bg-surface-dim rounded border border-outline-variant">
+<p class="text-xs text-on-surface-variant leading-relaxed">
+<span class="material-symbols-outlined text-[14px] align-middle mr-1" data-icon="info">info</span>
+                            Your credits reset in 12 days. You've used 42/unlimited AI patches this month.
+                        </p>
+</div>
+</div>
+</div>
+<!-- Detailed Tables & History -->
+<div class="bg-surface-container rounded-lg border border-outline-variant overflow-hidden">
+<div class="px-8 py-5 border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-surface">Recent Transaction History</h3>
+<div class="flex gap-2">
+<span class="material-symbols-outlined p-2 hover:bg-surface-variant rounded cursor-pointer text-on-surface-variant" data-icon="filter_list">filter_list</span>
+<span class="material-symbols-outlined p-2 hover:bg-surface-variant rounded cursor-pointer text-on-surface-variant" data-icon="download">download</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high">
+<th class="px-8 py-4 font-label-caps text-on-surface-variant text-[11px]">DATE</th>
+<th class="px-8 py-4 font-label-caps text-on-surface-variant text-[11px]">DESCRIPTION</th>
+<th class="px-8 py-4 font-label-caps text-on-surface-variant text-[11px]">AMOUNT</th>
+<th class="px-8 py-4 font-label-caps text-on-surface-variant text-[11px]">STATUS</th>
+<th class="px-8 py-4 font-label-caps text-on-surface-variant text-[11px]">INVOICE</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-highest transition-colors">
+<td class="px-8 py-4 font-code-sm text-code-sm">SEP 24, 2023</td>
+<td class="px-8 py-4 text-on-surface">Pro Researcher Subscription</td>
+<td class="px-8 py-4 text-on-surface">$20.00</td>
+<td class="px-8 py-4">
+<span class="px-2 py-0.5 rounded-full text-[10px] font-label-caps bg-secondary-fixed/10 text-secondary-fixed border border-secondary-fixed/30">PAID</span>
+</td>
+<td class="px-8 py-4">
+<span class="material-symbols-outlined text-primary-container cursor-pointer hover:scale-110 transition-transform" data-icon="picture_as_pdf">picture_as_pdf</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-highest transition-colors">
+<td class="px-8 py-4 font-code-sm text-code-sm">AUG 24, 2023</td>
+<td class="px-8 py-4 text-on-surface">Pro Researcher Subscription</td>
+<td class="px-8 py-4 text-on-surface">$20.00</td>
+<td class="px-8 py-4">
+<span class="px-2 py-0.5 rounded-full text-[10px] font-label-caps bg-secondary-fixed/10 text-secondary-fixed border border-secondary-fixed/30">PAID</span>
+</td>
+<td class="px-8 py-4">
+<span class="material-symbols-outlined text-primary-container cursor-pointer hover:scale-110 transition-transform" data-icon="picture_as_pdf">picture_as_pdf</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-highest transition-colors">
+<td class="px-8 py-4 font-code-sm text-code-sm">JUL 24, 2023</td>
+<td class="px-8 py-4 text-on-surface">Pro Researcher Subscription</td>
+<td class="px-8 py-4 text-on-surface">$20.00</td>
+<td class="px-8 py-4">
+<span class="px-2 py-0.5 rounded-full text-[10px] font-label-caps bg-secondary-fixed/10 text-secondary-fixed border border-secondary-fixed/30">PAID</span>
+</td>
+<td class="px-8 py-4">
+<span class="material-symbols-outlined text-primary-container cursor-pointer hover:scale-110 transition-transform" data-icon="picture_as_pdf">picture_as_pdf</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-8 py-4 bg-surface-container-high/30 flex justify-center">
+<button class="text-primary-container font-label-caps text-[11px] hover:underline">LOAD MORE TRANSACTIONS</button>
+</div>
+</div>
+<!-- Payment Method Section -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="bg-surface-container p-6 rounded-lg border border-outline-variant glass-edge">
+<h4 class="font-label-caps text-on-surface-variant mb-4">PAYMENT METHOD</h4>
+<div class="flex items-center gap-4 p-4 bg-surface-dim rounded border border-outline-variant">
+<div class="w-12 h-8 bg-surface-variant rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="credit_card">credit_card</span>
+</div>
+<div class="flex-1">
+<p class="text-on-surface font-code-md">•••• •••• •••• 8842</p>
+<p class="text-xs text-on-surface-variant">Expires 09/26</p>
+</div>
+<button class="text-primary-container text-xs font-bold hover:underline">Edit</button>
+</div>
+</div>
+<div class="bg-surface-container p-6 rounded-lg border border-outline-variant glass-edge">
+<h4 class="font-label-caps text-on-surface-variant mb-4">BILLING ADDRESS</h4>
+<div class="flex items-start gap-4 p-4 bg-surface-dim rounded border border-outline-variant">
+<div class="flex-1">
+<p class="text-on-surface font-body-sm">Tech Research Labs LLC</p>
+<p class="text-xs text-on-surface-variant">128 Innovation Way, Suite 400<br/>San Francisco, CA 94103</p>
+</div>
+<button class="text-primary-container text-xs font-bold hover:underline">Edit</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Dynamic Decorative Background -->
+<div class="fixed bottom-0 right-0 w-1/3 h-1/2 -z-10 opacity-20 pointer-events-none">
+
+</div>
+</main>
+<script>
+        // Micro-interactions for buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => {
+                btn.style.transform = 'scale(0.97)';
+            });
+            btn.addEventListener('mouseup', () => {
+                btn.style.transform = 'scale(1)';
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'scale(1)';
+            });
+        });
+
+        // Simple observer for entrance animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-4');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section > div').forEach(card => {
+            card.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-4');
+            observer.observe(card);
+        });
+    </script>
+</body></html>
